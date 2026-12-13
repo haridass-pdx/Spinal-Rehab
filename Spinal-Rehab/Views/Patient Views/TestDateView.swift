@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import PostgresKit
 
 
 struct TestDateView: View {
@@ -51,10 +52,16 @@ struct TestDateView: View {
                 Form{
                     VStack{
                         Text("Test Date ID : \(theRec.id)")
-                        TextField("Enter date", value: $theRec.testdate, format: .dateTime.day().month().year())
-                            .textFieldStyle(.roundedBorder)
-                            .padding(.leading, 100)
-                            .padding(.bottom, 20)
+                        DatePicker(
+                            "Test Date",
+                            selection: Binding(
+                                get: { theRec.testdate ?? Date() },
+                                set: { theRec.testdate = $0 }
+                            ),
+                            displayedComponents: [.date]
+                        )
+                        .padding(.leading, 100)
+                        .padding(.bottom, 20)
                         
                         DropdownView(label: "Physician", options: physicianNames, selectedOption: $selectedPhysician)
                             .padding(10)

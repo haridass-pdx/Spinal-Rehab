@@ -11,6 +11,7 @@
 //
 
 import Foundation
+import PostgresKit
 
 struct SequenceDriftInfo: Identifiable {
     var id: String { sequenceName }

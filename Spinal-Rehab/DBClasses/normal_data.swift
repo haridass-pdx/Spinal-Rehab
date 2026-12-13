@@ -6,7 +6,7 @@
 //
 
 import Foundation
-
+import PostgresKit
 /// Documentation template for your custom Swift document
 struct normalData: Identifiable, Codable, Equatable, Hashable {
     // Add your boilerplate properties and functions here

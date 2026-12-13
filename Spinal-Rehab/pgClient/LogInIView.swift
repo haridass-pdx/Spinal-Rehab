@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SimpleKeychain
+import PostgresKit
 
 let pwKey = "srpw"
 struct DefaultRec: Codable{
@@ -20,27 +21,43 @@ struct logData: Codable{
     var password: String = ""
 }
 
-struct logInRec{
+/*struct logInRec{
     var host: String = "localhost"
     var username: String = "" //= "haridass" // remove
     var password: String   = "" // = "3108"       // remove
     
     var database: String = "spinal_rehab"
     
-}
+}*/
 
 let UserDefaultKey = "dbServers"
 
 struct LogInIView: View {
     @EnvironmentObject var globalData: globalDataRec
     @Environment(\.dismissWindow) var dismissWindow
-    @State  var logIn = logInRec()
+    @State  var logIn = logInRec(database: "spinal_rehab")
     @State private var selectedServer = "localhost"
     @State  private var otherServer: String = ""
     @State  var showAlert: Bool = false
     @State var hostStr: String = ""
     @State var nmpw: logData = getNamePW()
     @State var canEdit: Bool = false
+    let tableNames = ["table_name",
+                      "exercise_images",
+                      "exercises",
+                      "normal_data",
+                      "patient_goals",
+                      "patient_rehab_list",
+                      "patient_rehab_program",
+                      "patient_test",
+                      "patients",
+                      "physicians",
+                      "rehab_program",
+                      "rehab_program_list",
+                      "reports",
+                      "test_table",
+                      "testdate"]
+
     
     @State var defaultRec: DefaultRec = LogInIView.getUserDefaults()
     
@@ -105,7 +122,7 @@ struct LogInIView: View {
                             try await DatabaseManager.shared.connect(logInRec: logInLocal)
                           //  print("[Login] connected, loading metadata…")
                             // Pre-load column metadata for all tables
-                            await ColumnMetadataCache.shared.loadAll()
+                            await ColumnMetadataCache.shared.loadAll(tables: tableNames)
                          //   print("[Login] metadata loaded, flipping loggedIn")
 
                             logIn = logInLocal

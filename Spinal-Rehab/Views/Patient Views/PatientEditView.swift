@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import PostgresKit
 
 struct PatientEditView: View {
     @Binding var patient: PatientData
@@ -61,7 +62,7 @@ struct PatientEditView: View {
                     }
                     .frame(width: 200, alignment: .leading)
                     HStack{
-                        DateTextField("Birthday", selection: $patient.dob)
+                        DateTextFieldLabel("Birthday", selection: $patient.dob)
                             .frame(width: 200)
                         TextField("Age", value: $patient.age, format: .number)
                     }.onChange(of: patient.dob) {oldValue, newValue in

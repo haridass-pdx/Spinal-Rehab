@@ -6,9 +6,7 @@
 //
 
 import Foundation
-import PostgresNIO
-
-
+import PostgresKit
 
 struct PatientData: Identifiable, Equatable, Hashable{
     var id: Int = 0

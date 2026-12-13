@@ -10,6 +10,8 @@
 //
 
 import Foundation
+import PostgresKit
+
 
 enum RehabProgramReportRenderer {
 

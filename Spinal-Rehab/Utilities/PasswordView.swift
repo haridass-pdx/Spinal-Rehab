@@ -8,6 +8,8 @@
 import SwiftUI
 import Foundation
 internal import Combine
+import PostgresKit
+
 // import Combine
 
 class PersistOj: ObservableObject{

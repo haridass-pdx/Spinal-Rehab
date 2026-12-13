@@ -6,7 +6,7 @@
 //
 
 import Foundation
-
+import PostgresKit
 
 class ReportDataClass: pgClientClass{
 

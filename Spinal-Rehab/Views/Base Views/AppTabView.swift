@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import PostgresKit
 
 struct AppTabView: View {
     var body: some View {

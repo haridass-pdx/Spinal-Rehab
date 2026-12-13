@@ -9,7 +9,7 @@ import SwiftUI
 
 import SwiftUI
 
-struct DateTextField: View {
+struct DateTextFieldLabel: View {
     let label: String
     @Binding var selection: Date?
 

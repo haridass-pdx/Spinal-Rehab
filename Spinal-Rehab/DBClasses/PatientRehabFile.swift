@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import PostgresKit
 
 struct PatientRehabProgramData: Identifiable, Codable, Equatable, Hashable {
     var id: Int = 0

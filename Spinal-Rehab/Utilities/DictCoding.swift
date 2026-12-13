@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import PostgresKit
 
 // MARK: - Public API
 

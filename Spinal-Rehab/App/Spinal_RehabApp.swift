@@ -7,15 +7,16 @@
 
 import SwiftUI
 internal import Combine
+import PostgresKit
 
 class globalDataRec: ObservableObject{
     @Published var loggedIn: Bool = false
-    @Published   var loggedInRec = logInRec()
+    @Published   var loggedInRec = PostgresKit.logInRec(database: "spinal_rehab")
     @Published var disablePtList: Bool = false
 
 }
 
-class AlertManager: ObservableObject {
+/*class AlertManager: ObservableObject {
     @Published var isAlertPresented: Bool = false
     @Published var alertTitle: String = ""
     @Published var alertMessage: String = ""
@@ -25,7 +26,7 @@ class AlertManager: ObservableObject {
         alertMessage = message
         isAlertPresented = true // Changing this property triggers the UI update
     }
-}
+}*/
 
 @main
 struct Spinal_RehabApp: App {

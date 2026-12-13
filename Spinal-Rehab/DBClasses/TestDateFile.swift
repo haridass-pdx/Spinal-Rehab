@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import PostgresKit
 
 struct TestDateData: Identifiable, Codable, Equatable, Hashable{
     var id: Int = 0

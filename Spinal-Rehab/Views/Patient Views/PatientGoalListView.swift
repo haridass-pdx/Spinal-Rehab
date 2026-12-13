@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import PostgresKit
 
 struct PatientGoalListView: View {
     @Binding var patient: PatientData
@@ -111,19 +112,19 @@ struct PatientGoalEditView: View {
                 .font(.title2)
 
             Form {
-                DateTextField("Goal Date", selection: $goal.goal_date)
+                DateTextFieldLabel("Goal Date", selection: $goal.goal_date)
 
                 Section("Cervical Flexion") {
                     TextField("Goal", value: $goal.cerv_flex_goal, format: .number)
-                    DateTextField("Target Date", selection: $goal.cerv_flex_td)
+                    DateTextFieldLabel("Target Date", selection: $goal.cerv_flex_td)
                 }
                 Section("Lumbar Extension") {
                     TextField("Goal", value: $goal.lumbar_ext_goal, format: .number)
-                    DateTextField("Target Date", selection: $goal.lumbar_ext_td)
+                    DateTextFieldLabel("Target Date", selection: $goal.lumbar_ext_td)
                 }
                 Section("Sit to Stand") {
                     TextField("Goal", value: $goal.sit_stand_goal, format: .number)
-                    DateTextField("Target Date", selection: $goal.sit_stand_td)
+                    DateTextFieldLabel("Target Date", selection: $goal.sit_stand_td)
                 }
             }
 

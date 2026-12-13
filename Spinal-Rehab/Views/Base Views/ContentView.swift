@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import PostgresKit
 
 struct ContentView: View {
     @EnvironmentObject var globalData: globalDataRec

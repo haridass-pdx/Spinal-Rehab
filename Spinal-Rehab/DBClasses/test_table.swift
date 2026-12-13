@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import PostgresKit
 
 /// Documentation template for your custom Swift document
 struct test_tableData: Identifiable, Equatable, Hashable {

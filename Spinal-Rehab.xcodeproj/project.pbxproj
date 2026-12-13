@@ -7,10 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		633C3C8230CE4AE1009276A8 /* PostgresKit in Frameworks */ = {isa = PBXBuildFile; productRef = 633C3C8130CE4AE1009276A8 /* PostgresKit */; };
 		639349C32FD282FB007CFD53 /* SimpleKeychain in Frameworks */ = {isa = PBXBuildFile; productRef = 639349C22FD282FB007CFD53 /* SimpleKeychain */; };
-		639349C62FD2837D007CFD53 /* PostgresNIO in Frameworks */ = {isa = PBXBuildFile; productRef = 639349C52FD2837D007CFD53 /* PostgresNIO */; };
-		639349C82FD2837D007CFD53 /* _ConnectionPoolModule in Frameworks */ = {isa = PBXBuildFile; productRef = 639349C72FD2837D007CFD53 /* _ConnectionPoolModule */; };
-		639349CA2FD2837D007CFD53 /* _ConnectionPoolTestUtils in Frameworks */ = {isa = PBXBuildFile; productRef = 639349C92FD2837D007CFD53 /* _ConnectionPoolTestUtils */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,10 +57,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				639349C82FD2837D007CFD53 /* _ConnectionPoolModule in Frameworks */,
-				639349C62FD2837D007CFD53 /* PostgresNIO in Frameworks */,
-				639349CA2FD2837D007CFD53 /* _ConnectionPoolTestUtils in Frameworks */,
 				639349C32FD282FB007CFD53 /* SimpleKeychain in Frameworks */,
+				633C3C8230CE4AE1009276A8 /* PostgresKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -124,9 +120,7 @@
 			name = "Spinal-Rehab";
 			packageProductDependencies = (
 				639349C22FD282FB007CFD53 /* SimpleKeychain */,
-				639349C52FD2837D007CFD53 /* PostgresNIO */,
-				639349C72FD2837D007CFD53 /* _ConnectionPoolModule */,
-				639349C92FD2837D007CFD53 /* _ConnectionPoolTestUtils */,
+				633C3C8130CE4AE1009276A8 /* PostgresKit */,
 			);
 			productName = "Spinal-Rehab";
 			productReference = 639348F52FD281EE007CFD53 /* Spinal-Rehab.app */;
@@ -212,7 +206,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				639349C12FD282FB007CFD53 /* XCRemoteSwiftPackageReference "SimpleKeychain" */,
-				639349C42FD2837D007CFD53 /* XCRemoteSwiftPackageReference "postgres-nio" */,
+				633C3C8030CE4AE1009276A8 /* XCRemoteSwiftPackageReference "PostgresKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 639348F62FD281EE007CFD53 /* Products */;
@@ -441,7 +435,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 3.0;
+				MARKETING_VERSION = 3.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.KPRC.Spinal-Rehab";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -487,7 +481,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
-				MARKETING_VERSION = 3.0;
+				MARKETING_VERSION = 3.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.KPRC.Spinal-Rehab";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -622,6 +616,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		633C3C8030CE4AE1009276A8 /* XCRemoteSwiftPackageReference "PostgresKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/haridass-pdx/PostgresKit";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 		639349C12FD282FB007CFD53 /* XCRemoteSwiftPackageReference "SimpleKeychain" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/auth0/SimpleKeychain.git";
@@ -630,36 +632,18 @@
 				minimumVersion = 1.3.0;
 			};
 		};
-		639349C42FD2837D007CFD53 /* XCRemoteSwiftPackageReference "postgres-nio" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/vapor/postgres-nio.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.33.0;
-			};
-		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		633C3C8130CE4AE1009276A8 /* PostgresKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 633C3C8030CE4AE1009276A8 /* XCRemoteSwiftPackageReference "PostgresKit" */;
+			productName = PostgresKit;
+		};
 		639349C22FD282FB007CFD53 /* SimpleKeychain */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 639349C12FD282FB007CFD53 /* XCRemoteSwiftPackageReference "SimpleKeychain" */;
 			productName = SimpleKeychain;
-		};
-		639349C52FD2837D007CFD53 /* PostgresNIO */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 639349C42FD2837D007CFD53 /* XCRemoteSwiftPackageReference "postgres-nio" */;
-			productName = PostgresNIO;
-		};
-		639349C72FD2837D007CFD53 /* _ConnectionPoolModule */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 639349C42FD2837D007CFD53 /* XCRemoteSwiftPackageReference "postgres-nio" */;
-			productName = _ConnectionPoolModule;
-		};
-		639349C92FD2837D007CFD53 /* _ConnectionPoolTestUtils */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 639349C42FD2837D007CFD53 /* XCRemoteSwiftPackageReference "postgres-nio" */;
-			productName = _ConnectionPoolTestUtils;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

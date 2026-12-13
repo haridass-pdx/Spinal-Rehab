@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import PostgresKit
 
 struct PhysicianRec: Identifiable, Equatable, Hashable {
     var id: Int = 0
