@@ -111,7 +111,7 @@ struct PatientTestEditView: View {
         gender = result.gender
         age = result.age
         if age == 0, let dob = result.dob {
-            age = calcAge(asOf: dob)
+            age =  dob.age()//calcAge(asOf: dob) 
         }
         
         score = await    test_tableClass.getScoreForTest(testName: theRec.testname, age: age, Gender: gender, Value: theRec.testvalue)

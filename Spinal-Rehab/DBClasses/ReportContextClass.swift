@@ -20,8 +20,8 @@ import PostgresKit
 
 extension Date {
     /// Returns the age in full years from this date to today (or a specified reference date).
-    func age(asOf referenceDate: Date = .now, calendar: Calendar = .current) -> Int? {
-        calendar.dateComponents([.year], from: self, to: referenceDate).year
+    func age(asOf referenceDate: Date = .now, calendar: Calendar = .current) -> Int {
+        calendar.dateComponents([.year], from: self, to: referenceDate).year ?? 0
     }
 }
 
