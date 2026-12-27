@@ -16,6 +16,24 @@
 import Foundation
 import PostgresKit
 
+
+
+extension Date {
+    /// Returns the age in full years from this date to today (or a specified reference date).
+    func age(asOf referenceDate: Date = .now, calendar: Calendar = .current) -> Int? {
+        calendar.dateComponents([.year], from: self, to: referenceDate).year
+    }
+}
+
+func calcAge(asOf dob: Date, currentDate: Date = Date()) -> Int {
+    let calendar = Calendar.current
+    let ageComponents = calendar.dateComponents([.year], from: dob, to: currentDate)
+    let age = ageComponents.year ?? 0
+    return age
+}
+
+
+
 enum ReportContext {
 
     /// A single test the report can render, matched to a patient_test row by keyword.
@@ -47,7 +65,7 @@ enum ReportContext {
         let name = await patientClass.fullName(forId: testDate.pt_id)
         let demo = await patientClass.getGenderAgeDOB(forId: testDate.pt_id)
         var age = demo.age
-        if age == 0, let dob = demo.dob { age = calculateAge(birthDate: dob) }
+        if age == 0, let dob = demo.dob { age = calcAge(asOf: dob) }
 
         v["clinic_logo"] = ReportRenderer.logoImageTag(named: "ClinicLogo")
         v["patient_name"] = name.trimmingCharacters(in: .whitespaces).isEmpty ? "The patient" : name

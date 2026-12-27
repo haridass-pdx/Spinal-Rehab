@@ -33,7 +33,7 @@ struct PatientEditView: View {
                     .task{
                         if(patient.age == 0){
                             if let dob = patient.dob{
-                                patient.age = calculateAge(birthDate: dob)
+                                patient.age = Spinal_Rehab.calcAge(asOf: dob)
                             }
                            
                         }
