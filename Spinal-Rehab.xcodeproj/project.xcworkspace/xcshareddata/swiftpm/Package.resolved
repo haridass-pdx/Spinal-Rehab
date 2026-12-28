@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/haridass-pdx/PostgresKit",
       "state" : {
-        "revision" : "3688e6159c88e02dce34b50efb39864c48da6117",
-        "version" : "1.0.3"
+        "revision" : "c69965c6023d2162d0b19c655c23eb7d92b47be4",
+        "version" : "1.0.4"
       }
     },
     {
